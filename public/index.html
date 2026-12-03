@@ -4,19 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f1f0ed" />
-    <title>Get started · LemFi</title>
+    <title>Hopline · Money made easier</title>
+    <link rel="icon" type="image/svg+xml" href="icons/hopline-mark.svg?v=2" />
+    <link rel="shortcut icon" href="icons/hopline-mark.svg?v=2" />
+    <link rel="apple-touch-icon" href="icons/hopline-mark.svg?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=foundation-components-1" />
+    <link rel="stylesheet" href="styles.css?v=hopline-brand-1" />
   </head>
   <body>
     <div class="shell">
-      <aside class="story" aria-label="LemFi introduction">
-        <a class="brand" href="#" aria-label="LemFi home"><span>LEMFI</span></a>
+      <aside class="story" aria-label="Hopline introduction">
+        <a class="brand" href="#" aria-label="Hopline home"><img src="icons/hopline-mark.svg" alt="" /></a>
         <div class="headline" aria-label="Send. Save. Grow.">
           <span>SEND.</span><span>SAVE.</span><span>GROW.</span>
         </div>
@@ -34,7 +37,7 @@
               <span class="avatar"></span><span class="badge">EARN £50</span>
             </div>
             <div class="tile dark">
-              LemFi Cash <strong>INVITE A FRIEND</strong>
+              Hopline Cash <strong>INVITE A FRIEND</strong>
             </div>
             <div class="tile">Credit<strong>PAY LATER</strong></div>
             <div class="tile">Savings<strong>SAVE MORE</strong></div>
@@ -258,7 +261,7 @@
             Continue with a passkey
           </button>
           <p class="switch">
-            New to LemFi?
+            New to Hopline?
             <button type="button" data-show="signup">Create an account</button>
           </p>
         </section>
@@ -267,7 +270,7 @@
     <div class="app-view app-hidden" id="app-view">
       <div class="app-layout">
         <aside class="app-side">
-          <div class="app-logo">LEMFI</div>
+          <div class="app-logo" role="img" aria-label="Hopline"><img src="icons/hopline-mark.svg" alt="" /></div>
           <nav class="app-nav" aria-label="Main navigation">
             <button class="active" data-page="dashboard"><span class="nav-icon"><img src="icons/nav-home.svg" alt="" aria-hidden="true"></span><span class="nav-label">Home</span></button>
             <button data-page="send-amount"><span class="nav-icon"><img src="icons/nav-send.svg" alt="" aria-hidden="true"></span><span class="nav-label">Send</span></button>
@@ -310,11 +313,13 @@
             </header>
             <div class="app-grid">
               <section class="balance">
-                <div class="currencies">
-                  <span>GBP</span><span>USD</span><span>CAD</span
-                  ><span>EUR</span>
+                <div class="currencies" aria-label="Choose balance currency">
+                  <button type="button" data-balance-currency="GBP" aria-pressed="true">GBP</button>
+                  <button type="button" data-balance-currency="USD" aria-pressed="false">USD</button>
+                  <button type="button" data-balance-currency="CAD" aria-pressed="false">CAD</button>
+                  <button type="button" data-balance-currency="EUR" aria-pressed="false">EUR</button>
                 </div>
-                <div class="balance-label">GBP balance</div>
+                <div class="balance-label" id="balance-label">GBP balance</div>
                 <p class="balance-amount">£2,480.00</p>
                 <p class="balance-caption">Available Funds</p>
                 <div class="quick-actions">
@@ -420,7 +425,7 @@
                 ><span>$93.75</span><span class="status">● Delivered</span>
               </div>
               <div class="activity-row">
-                <b>Joy M.</b><span>LemFi tag</span><span>£40.00</span
+                <b>Joy M.</b><span>Hopline tag</span><span>£40.00</span
                 ><span>$50.00</span><span class="status">Failed</span>
               </div>
             </section>
@@ -448,16 +453,13 @@
                         type="number"
                         min="1"
                         value="500.00"
-                      /><span>GBP</span>
+                      />
                     </div>
                   </div>
                   <div class="app-field">
                     <label for="receive-amount">They receive</label>
                     <div class="amount-box">
-                      <input id="receive-amount" value="625.00" readonly /><span
-                        id="receive-currency"
-                        >USD</span
-                      >
+                      <input id="receive-amount" value="625.00" readonly />
                     </div>
                   </div>
                 </div>
@@ -498,8 +500,8 @@
                     Bank account<small>Arrives in minutes</small></button
                   ><button class="choice" data-payout="Mobile wallet">
                     Mobile wallet<small>Arrives in minutes</small></button
-                  ><button class="choice" data-payout="LemFi tag">
-                    LemFi tag<small>Arrives in seconds</small>
+                  ><button class="choice" data-payout="Hopline tag">
+                    Hopline tag<small>Arrives in seconds</small>
                   </button>
                 </div>
                 <div class="app-field">
@@ -929,7 +931,7 @@
                 ><span class="status">● Delivered</span>
               </div>
               <div class="activity-row" data-status="Failed">
-                <span>09 Nov</span><b>Joy M.</b><span>LemFi tag</span
+                <span>09 Nov</span><b>Joy M.</b><span>Hopline tag</span
                 ><span>£40.00</span><span>$50.00</span
                 ><span class="status">Failed</span>
               </div>
@@ -958,7 +960,7 @@
             <div class="feature-grid cards-grid">
               <div>
                 <section class="virtual-card">
-                  <b>LEMFI</b><span id="card-number">•••• •••• •••• 4821</span>
+                  <b>HOPLINE</b><span id="card-number">•••• •••• •••• 4821</span>
                   <div>
                     <span id="cardholder">Account holder</span
                     ><span>12/29</span>
@@ -1029,7 +1031,7 @@
               <section class="panel">
                 <h2>Your limit</h2>
                 <div class="data-row">
-                  <div><b>Limit</b><small>Set by LemFi · example</small></div>
+                  <div><b>Limit</b><small>Set by Hopline · example</small></div>
                   <strong>£500.00</strong>
                 </div>
                 <div class="data-row">
@@ -1280,6 +1282,6 @@
       </div>
     </div>
     <dialog class="action-dialog" id="action-dialog" aria-labelledby="action-title"><div class="action-sheet"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="action-content"></div></div></dialog>
-  <script type="module" src="app.js?v=activity-request-1"></script>
+  <script type="module" src="app.js?v=balance-currency-1"></script>
     </body>
 </html>

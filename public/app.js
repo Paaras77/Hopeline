@@ -178,6 +178,28 @@ document
   .forEach((button) =>
     button.addEventListener("click", () => goTo(button.dataset.page)),
   );
+const balanceByCurrency = { GBP: 2480, USD: 320, CAD: 0, EUR: 150 };
+const currencySymbols = {
+  GBP: "\u00a3",
+  USD: "$",
+  CAD: "C$",
+  EUR: "\u20ac",
+};
+document.querySelectorAll("[data-balance-currency]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const currency = button.dataset.balanceCurrency;
+    document.querySelectorAll("[data-balance-currency]").forEach((option) => {
+      const selected = option === button;
+      option.setAttribute("aria-pressed", String(selected));
+      option.classList.toggle("selected", selected);
+    });
+    document.getElementById("balance-label").textContent =
+      `${currency} balance`;
+    document.querySelector(".balance-amount").textContent =
+      `${currencySymbols[currency]}${balanceByCurrency[currency].toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  });
+});
+document.querySelector('[data-balance-currency="GBP"]').click();
 function amount() {
   return Math.max(0, Number(document.getElementById("send-amount").value) || 0);
 }
@@ -190,7 +212,6 @@ function renderTransfer() {
     name =
       document.getElementById("recipient-name").value.trim() || "Recipient";
   document.getElementById("receive-amount").value = received.toFixed(2);
-  document.getElementById("receive-currency").textContent = transfer.currency;
   document
     .querySelectorAll(".recipient-inline")
     .forEach((node) => (node.textContent = name));
