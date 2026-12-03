@@ -8,15 +8,7 @@ import {
 
 // Authentication stores only the email and password credentials. Profile fields
 // and identity documents from the UI are not written to Firebase.
-const firebaseConfig = {
-  apiKey: "REDACTED_FROM_GIT_HISTORY",
-  authDomain: "hopeline-fff13.firebaseapp.com",
-  projectId: "hopeline-fff13",
-  storageBucket: "hopeline-fff13.firebasestorage.app",
-  messagingSenderId: "760597353194",
-  appId: "1:760597353194:web:31bd6c79ad422b64377d93",
-  measurementId: "G-47M539C41N",
-};
+import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);

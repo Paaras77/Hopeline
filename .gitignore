@@ -67,3 +67,8 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Private local Firebase web config (required for local build and Hosting deploy)
+/public/firebase-config.js
+.env*
+!.env.example
