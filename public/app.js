@@ -178,7 +178,8 @@ document
   .forEach((button) =>
     button.addEventListener("click", () => goTo(button.dataset.page)),
   );
-const balanceByCurrency = { GBP: 2480, USD: 320, CAD: 0, EUR: 150 };
+const balanceInGbp = 2480;
+const exchangeRateFromGbp = { GBP: 1, USD: 1.25, CAD: 1.72, EUR: 1.17 };
 const currencySymbols = {
   GBP: "\u00a3",
   USD: "$",
@@ -196,10 +197,24 @@ document.querySelectorAll("[data-balance-currency]").forEach((button) => {
     document.getElementById("balance-label").textContent =
       `${currency} balance`;
     document.querySelector(".balance-amount").textContent =
-      `${currencySymbols[currency]}${balanceByCurrency[currency].toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      `${currencySymbols[currency]}${(balanceInGbp * exchangeRateFromGbp[currency]).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   });
 });
 document.querySelector('[data-balance-currency="GBP"]').click();
+const homeCardTargets = ["accounts", "credit", "savings", "esim", "cards"];
+document.querySelectorAll(".stat-row .stat").forEach((card, index) => {
+  const target = homeCardTargets[index];
+  card.setAttribute("role", "link");
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("aria-label", `Open ${target}`);
+  card.addEventListener("click", () => goTo(target));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      goTo(target);
+    }
+  });
+});
 function amount() {
   return Math.max(0, Number(document.getElementById("send-amount").value) || 0);
 }
@@ -547,9 +562,59 @@ const actionSheets = {
   "browse-esim": `<span class="action-eyebrow">eSIM · Browse plans</span><h2 id="action-title">Choose a plan</h2><form class="action-form"><div class="action-options"><button type="button" class="action-option selected" data-action-choice>Europe 5 GB · £9</button><button type="button" class="action-option" data-action-choice>Africa 3 GB · £8</button><button type="button" class="action-option" data-action-choice>Global 10 GB · £20</button></div><p class="action-note">You will install it by QR code in the next step.</p><div class="action-success" hidden></div><div class="action-buttons"><button type="button" class="outline" data-action-close>Cancel</button><button class="button" type="submit">Continue</button></div></form>`,
   "freeze-card": `<span class="action-eyebrow">Cards · Freeze card</span><h2 id="action-title">Freeze card?</h2><p class="action-note">Payments will be declined until you unfreeze it. You can unfreeze at any time.</p><div class="action-success" hidden></div><div class="action-buttons"><button type="button" class="outline" data-action-close>Cancel</button><button type="button" class="button danger" id="confirm-freeze">Freeze card</button></div>`,
 };
+actionSheets["invite-friend"] = `<span class="action-eyebrow">Hopline · Invite a friend</span><h2 id="action-title">Share your invite</h2><p class="action-note">Share this demo link and code with a friend. Referral rewards are not connected in this prototype.</p><div class="invite-detail"><div><label for="invite-link-value">Invite link</label><code id="invite-link-value"></code></div><button type="button" class="outline" data-copy-invite="link">Copy link</button></div><div class="invite-detail"><div><label for="invite-code-value">Invite code</label><code id="invite-code-value">HOPLINE50</code></div><button type="button" class="outline" data-copy-invite="code">Copy code</button></div><div class="action-buttons"><button type="button" class="outline" data-action-close>Done</button><button type="button" class="button" id="share-invite">Share invite</button></div>`;
+const inviteCode = "HOPLINE50";
+const inviteUrl = new URL(window.location.pathname, window.location.origin);
+inviteUrl.searchParams.set("invite", inviteCode);
+const inviteLink = inviteUrl.href;
+async function copyInviteValue(value, button) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const temporaryInput = document.createElement("textarea");
+      temporaryInput.value = value;
+      temporaryInput.style.position = "fixed";
+      temporaryInput.style.opacity = "0";
+      document.body.append(temporaryInput);
+      temporaryInput.select();
+      const copied = document.execCommand("copy");
+      temporaryInput.remove();
+      if (!copied) throw new Error("Clipboard copy was unavailable");
+    }
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Copy unavailable";
+  }
+}
 function openActionSheet(kind) {
   actionDialog.dataset.kind = kind;
   actionContent.innerHTML = actionSheets[kind];
+  if (kind === "invite-friend") {
+    actionContent.querySelector("#invite-link-value").textContent = inviteLink;
+    actionContent.querySelectorAll("[data-copy-invite]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const value = button.dataset.copyInvite === "code" ? inviteCode : inviteLink;
+        copyInviteValue(value, button);
+      });
+    });
+    actionContent.querySelector("#share-invite").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Join Hopline",
+            text: `Use my invite code ${inviteCode} to join Hopline.`,
+            url: inviteLink,
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") await copyInviteValue(inviteLink, button);
+        }
+      } else {
+        await copyInviteValue(inviteLink, button);
+      }
+    });
+  }
   actionDialog.showModal();
   actionContent
     .querySelector("form")

@@ -877,6 +877,16 @@ body {
   padding: 18px;
   background: transparent;
 }
+.stat-row .stat {
+  cursor: pointer;
+}
+.stat-row .stat:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.stat-row .stat:hover {
+  transform: translateY(-2px);
+}
 .stat strong {
   display: block;
   font:
@@ -1262,6 +1272,36 @@ body {
   .center-result h2 {
     font-size: 42px;
   }
+}
+
+.invite-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--canvas);
+}
+.invite-detail > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.invite-detail label {
+  color: var(--muted);
+  font-size: 14px;
+}
+.invite-detail code {
+  color: var(--ink);
+  font: 600 14px/1.4 "Degular", sans-serif;
+  overflow-wrap: anywhere;
+}
+.invite-detail .outline {
+  flex: 0 0 auto;
+  min-height: 44px;
 }
 .currencies button {
   min-height: 32px;
@@ -2458,7 +2498,30 @@ body,
   background: #e2e0d8;
 }
 .app-page#page-esim .qr-placeholder {
-  border-style: dashed;
+  width: 180px;
+  height: auto;
+  min-height: 180px;
+  padding: 12px;
+  border-style: solid;
+  background: var(--canvas);
+  text-align: center;
+}
+.app-page#page-esim .qr-placeholder a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.app-page#page-esim .qr-placeholder img {
+  display: block;
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 .app-page#page-savings .goal .progress-track {
   background: #f4f3ec;
@@ -2539,6 +2602,9 @@ body,
 .app-page#page-activity .activity-row[data-status="Processing"] .status{background:#e4dcff;color:var(--ink)}
 .app-page#page-activity .activity-row[data-status="Received"] .status{background:var(--cyan-light);color:var(--ink)}
 .app-page#page-activity .activity-row[data-status="Failed"] .status{background:#fff;border:1px solid #e23b35;color:#c92825}
+.app-page#page-dashboard .activity-row[data-status="Delivered"] .status{background:#ddf8bf;color:var(--ink)}
+.app-page#page-dashboard .activity-row[data-status="Processing"] .status{background:#e4dcff;color:var(--ink)}
+.app-page#page-dashboard .activity-row[data-status="Failed"] .status{background:#fff;border:1px solid #e23b35;color:#c92825}
 .balance{position:relative;overflow:hidden;background:var(--ink);isolation:isolate}
 .balance:before,.balance:after,.feature-hero:after,.virtual-card:before{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
 .balance:before{width:320px;height:320px;right:-135px;top:-135px;background:var(--lavender)}
