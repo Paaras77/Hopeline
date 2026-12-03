@@ -161,7 +161,8 @@ function goTo(page) {
       button.classList.toggle(
         "active",
         page === button.dataset.page ||
-          (page.startsWith("send-") && button.dataset.page === "send-amount"),
+          (page.startsWith("send-") && button.dataset.page === "send-amount") ||
+          (page === "request" && button.dataset.page === "dashboard"),
       ),
     );
   if (page.startsWith("send-")) renderTransfer();
@@ -430,6 +431,12 @@ document
   .querySelector("#activity-empty [data-go]")
   .addEventListener("click", () => goTo("send-amount"));
 document.querySelectorAll("#page-activity .activity-row").forEach((row) => {
+  row.dataset.initials = row.children[1]
+    .textContent.trim()
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
   row.tabIndex = 0;
   row.setAttribute("role", "link");
   row.setAttribute(
