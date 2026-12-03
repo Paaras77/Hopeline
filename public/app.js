@@ -405,48 +405,98 @@ function filterActivity() {
       selected === "All" ||
       (selected === "Sent" && status !== "Received") ||
       status === selected;
-    const visible = statusMatch && row.textContent.toLowerCase().includes(query);
+    const visible =
+      statusMatch && row.textContent.toLowerCase().includes(query);
     row.classList.toggle("app-hidden", !visible);
     if (visible) visibleRows++;
   });
-  document.querySelectorAll("#page-activity .activity-head").forEach((head) => head.classList.toggle("app-hidden", visibleRows === 0));
-  document.getElementById("activity-empty")?.classList.toggle("app-hidden", visibleRows !== 0);
-  document.querySelector("#page-activity .activity-stats")?.classList.toggle("app-hidden", visibleRows === 0);
+  document
+    .querySelectorAll("#page-activity .activity-head")
+    .forEach((head) => head.classList.toggle("app-hidden", visibleRows === 0));
+  document
+    .getElementById("activity-empty")
+    ?.classList.toggle("app-hidden", visibleRows !== 0);
+  document
+    .querySelector("#page-activity .activity-stats")
+    ?.classList.toggle("app-hidden", visibleRows === 0);
 }
-document.querySelector("#page-activity .activity-controls").insertAdjacentHTML("afterend", '<div class="empty-state app-hidden" id="activity-empty"><div class="empty-count">0</div><h2>No transfers yet</h2><p>When you send or receive money, every transfer will show up here.</p><button class="button" data-go="send-amount">Send money</button></div>');
-document.querySelector("#activity-empty [data-go]").addEventListener("click", () => goTo("send-amount"));
+document
+  .querySelector("#page-activity .activity-controls")
+  .insertAdjacentHTML(
+    "afterend",
+    '<div class="empty-state app-hidden" id="activity-empty"><div class="empty-count">0</div><h2>No transfers yet</h2><p>When you send or receive money, every transfer will show up here.</p><button class="button" data-go="send-amount">Send money</button></div>',
+  );
+document
+  .querySelector("#activity-empty [data-go]")
+  .addEventListener("click", () => goTo("send-amount"));
 document.querySelectorAll("#page-activity .activity-row").forEach((row) => {
   row.tabIndex = 0;
   row.setAttribute("role", "link");
-  row.setAttribute("aria-label", `View transfer to ${row.children[1].textContent}`);
+  row.setAttribute(
+    "aria-label",
+    `View transfer to ${row.children[1].textContent}`,
+  );
   const openTransaction = () => {
     const values = [...row.children].map((cell) => cell.textContent.trim());
-    document.querySelectorAll(".transaction-recipient").forEach((node) => node.textContent = values[1]);
-    document.querySelectorAll(".transaction-sent").forEach((node) => node.textContent = values[3]);
-    document.querySelectorAll(".transaction-received").forEach((node) => node.textContent = `${values[4]} USD`);
-    document.querySelector("#page-transaction .transaction-details .data-row strong").textContent = `${values[2]} · Example Bank`;
-    document.querySelector("#page-transaction .transaction-amount .status").textContent = values[5].replace("●", "").trim();
+    document
+      .querySelectorAll(".transaction-recipient")
+      .forEach((node) => (node.textContent = values[1]));
+    document
+      .querySelectorAll(".transaction-sent")
+      .forEach((node) => (node.textContent = values[3]));
+    document
+      .querySelectorAll(".transaction-received")
+      .forEach((node) => (node.textContent = `${values[4]} USD`));
+    document.querySelector(
+      "#page-transaction .transaction-details .data-row strong",
+    ).textContent = `${values[2]} · Example Bank`;
+    document.querySelector(
+      "#page-transaction .transaction-amount .status",
+    ).textContent = values[5].replace("●", "").trim();
     goTo("transaction");
   };
   row.addEventListener("click", openTransaction);
-  row.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openTransaction(); } });
+  row.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openTransaction();
+    }
+  });
 });
 function syncTransactionFromTransfer() {
-  const recipient = document.getElementById("recipient-name").value.trim() || "Recipient";
+  const recipient =
+    document.getElementById("recipient-name").value.trim() || "Recipient";
   const sent = money(amount());
   const received = `${(amount() * 1.25).toFixed(2)} ${transfer.currency}`;
-  document.querySelectorAll(".transaction-recipient").forEach((node) => node.textContent = recipient);
-  document.querySelectorAll(".transaction-sent").forEach((node) => node.textContent = sent);
-  document.querySelectorAll(".transaction-received").forEach((node) => node.textContent = received);
+  document
+    .querySelectorAll(".transaction-recipient")
+    .forEach((node) => (node.textContent = recipient));
+  document
+    .querySelectorAll(".transaction-sent")
+    .forEach((node) => (node.textContent = sent));
+  document
+    .querySelectorAll(".transaction-received")
+    .forEach((node) => (node.textContent = received));
 }
-document.getElementById("report-transfer").addEventListener("click", () => alert("Support reporting is not connected in this prototype."));
-document.getElementById("download-receipt").addEventListener("click", () => window.print());
+document
+  .getElementById("report-transfer")
+  .addEventListener("click", () =>
+    alert("Support reporting is not connected in this prototype."),
+  );
+document
+  .getElementById("download-receipt")
+  .addEventListener("click", () => window.print());
 document.getElementById("share-receipt").addEventListener("click", async () => {
-  const shareData = { title: "Transfer receipt", text: `Receipt for ${document.querySelector("#page-receipt .transaction-sent").textContent} to ${document.querySelector("#page-receipt .transaction-recipient").textContent}. Example receipt.` };
+  const shareData = {
+    title: "Transfer receipt",
+    text: `Receipt for ${document.querySelector("#page-receipt .transaction-sent").textContent} to ${document.querySelector("#page-receipt .transaction-recipient").textContent}. Example receipt.`,
+  };
   if (navigator.share) await navigator.share(shareData);
   else alert(shareData.text);
 });
-document.getElementById("retry-activity").addEventListener("click", () => goTo("activity"));
+document
+  .getElementById("retry-activity")
+  .addEventListener("click", () => goTo("activity"));
 const actionDialog = document.getElementById("action-dialog");
 const actionContent = document.getElementById("action-content");
 const actionSheets = {
@@ -461,27 +511,45 @@ function openActionSheet(kind) {
   actionDialog.dataset.kind = kind;
   actionContent.innerHTML = actionSheets[kind];
   actionDialog.showModal();
-  actionContent.querySelector("form")?.addEventListener("submit", handleActionSubmit);
-  actionContent.querySelector("[data-action-close]")?.addEventListener("click", () => actionDialog.close());
-  actionContent.querySelectorAll("[data-action-choice]").forEach((choice) => choice.addEventListener("click", () => {
-    choice.parentElement.querySelectorAll("[data-action-choice]").forEach((option) => option.classList.toggle("selected", option === choice));
-  }));
-  const amountInput = actionContent.querySelector("#action-amount, #repay-amount, #savings-amount");
+  actionContent
+    .querySelector("form")
+    ?.addEventListener("submit", handleActionSubmit);
+  actionContent
+    .querySelector("[data-action-close]")
+    ?.addEventListener("click", () => actionDialog.close());
+  actionContent.querySelectorAll("[data-action-choice]").forEach((choice) =>
+    choice.addEventListener("click", () => {
+      choice.parentElement
+        .querySelectorAll("[data-action-choice]")
+        .forEach((option) =>
+          option.classList.toggle("selected", option === choice),
+        );
+    }),
+  );
+  const amountInput = actionContent.querySelector(
+    "#action-amount, #repay-amount, #savings-amount",
+  );
   amountInput?.addEventListener("input", () => {
-    const label = actionContent.querySelector('.action-buttons button[type="submit"]');
+    const label = actionContent.querySelector(
+      '.action-buttons button[type="submit"]',
+    );
     const action = kind === "repay-credit" ? "Repay" : "Add";
     label.textContent = `${action} £${(Number(amountInput.value) || 0).toFixed(2)}`;
   });
   const exchangeFrom = actionContent.querySelector("#exchange-from");
   exchangeFrom?.addEventListener("input", () => {
-    actionContent.querySelector("#exchange-to").value = ((Number(exchangeFrom.value) || 0) * 1.25).toFixed(2);
+    actionContent.querySelector("#exchange-to").value = (
+      (Number(exchangeFrom.value) || 0) * 1.25
+    ).toFixed(2);
   });
-  actionContent.querySelector("#confirm-freeze")?.addEventListener("click", () => {
-    const freezeButton = document.getElementById("freeze-card");
-    freezeButton.dataset.frozen = "true";
-    freezeButton.textContent = "Unfreeze card";
-    showActionSuccess("The card is frozen in this preview only.");
-  });
+  actionContent
+    .querySelector("#confirm-freeze")
+    ?.addEventListener("click", () => {
+      const freezeButton = document.getElementById("freeze-card");
+      freezeButton.dataset.frozen = "true";
+      freezeButton.textContent = "Unfreeze card";
+      showActionSuccess("The card is frozen in this preview only.");
+    });
 }
 function showActionSuccess(message) {
   const success = actionContent.querySelector(".action-success");
@@ -490,25 +558,47 @@ function showActionSuccess(message) {
     success.textContent = message;
   }
   const buttons = actionContent.querySelector(".action-buttons");
-  if (buttons) buttons.innerHTML = '<button type="button" class="button" data-action-close>Done</button>';
-  actionContent.querySelector("[data-action-close]")?.addEventListener("click", () => actionDialog.close());
+  if (buttons)
+    buttons.innerHTML =
+      '<button type="button" class="button" data-action-close>Done</button>';
+  actionContent
+    .querySelector("[data-action-close]")
+    ?.addEventListener("click", () => actionDialog.close());
 }
 function handleActionSubmit(event) {
   event.preventDefault();
   const kind = actionDialog.dataset.kind;
-  const amountValue = Number(actionContent.querySelector("#action-amount, #repay-amount, #savings-amount")?.value || 0);
+  const amountValue = Number(
+    actionContent.querySelector(
+      "#action-amount, #repay-amount, #savings-amount",
+    )?.value || 0,
+  );
   const messages = {
     "add-money": `Add money set up for £${amountValue.toFixed(2)}. Payments are not connected in this prototype.`,
-    exchange: "Exchange preview complete. Currency conversion is not connected to a live rate.",
+    exchange:
+      "Exchange preview complete. Currency conversion is not connected to a live rate.",
     "repay-credit": `Repayment of £${amountValue.toFixed(2)} is a preview only; no money was taken.`,
     "add-savings": `Savings deposit of £${amountValue.toFixed(2)} is a preview only; no money was moved.`,
-    "browse-esim": "Plan selected. eSIM purchase and QR activation are not connected.",
+    "browse-esim":
+      "Plan selected. eSIM purchase and QR activation are not connected.",
   };
   showActionSuccess(messages[kind]);
 }
-document.querySelectorAll('[data-action]:not(#browse-esim):not(#add-savings):not(#repay-credit):not(#freeze-card)').forEach((button) => button.addEventListener("click", () => openActionSheet(button.dataset.action)));
-document.querySelector(".dialog-close").addEventListener("click", () => actionDialog.close());
-actionDialog.addEventListener("click", (event) => { if (event.target === actionDialog) actionDialog.close(); });
+document
+  .querySelectorAll(
+    "[data-action]:not(#browse-esim):not(#add-savings):not(#repay-credit):not(#freeze-card)",
+  )
+  .forEach((button) =>
+    button.addEventListener("click", () =>
+      openActionSheet(button.dataset.action),
+    ),
+  );
+document
+  .querySelector(".dialog-close")
+  .addEventListener("click", () => actionDialog.close());
+actionDialog.addEventListener("click", (event) => {
+  if (event.target === actionDialog) actionDialog.close();
+});
 document.querySelectorAll('.app-nav [data-page="profile"]').forEach((button) =>
   button.addEventListener("click", () => {
     const user = auth.currentUser;
