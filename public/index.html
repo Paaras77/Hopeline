@@ -1,11 +1,1275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lem-fi</title>
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1f0ed" />
+    <title>Get started · LemFi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="story" aria-label="LemFi introduction">
+        <a class="brand" href="#" aria-label="LemFi home"><span>LEMFI</span></a>
+        <div class="headline" aria-label="Send. Save. Grow.">
+          <span>SEND.</span><span>SAVE.</span><span>GROW.</span>
+        </div>
+        <p class="tagline" id="tagline">
+          Send, hold and exchange money across borders.
+        </p>
+        <div class="art" aria-hidden="true">
+          <div class="transfer">
+            <div class="check">✓</div>
+            <small>MONEY SENT</small><b>£500.00</b><small>to Maya D.</small>
+            <div class="transfer-pill">ARRIVES IN MINUTES</div>
+          </div>
+          <div class="phone">
+            <div class="phone-top">
+              <span class="avatar"></span><span class="badge">EARN £50</span>
+            </div>
+            <div class="tile dark">
+              LemFi Cash <strong>INVITE A FRIEND</strong>
+            </div>
+            <div class="tile">Credit<strong>PAY LATER</strong></div>
+            <div class="tile">Savings<strong>SAVE MORE</strong></div>
+            <div class="tile">eSIM<strong>STAY CONNECTED</strong></div>
+            <div class="tile">Accounts<strong>GO GLOBAL</strong></div>
+            <div class="tile send">
+              Send<br /><small>You send</small><strong>1,000.00</strong
+              ><br /><small>GBP</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <section class="card" id="signup" aria-labelledby="signup-title">
+          <h1 id="signup-title">Create your account</h1>
+          <p class="intro">
+            Tell us a little about you. It only takes a minute.
+          </p>
+          <div class="step-label">Step 1 of 3 · Create account</div>
+          <div class="progress" aria-label="Step 1 of 3">
+            <i class="active"></i><i></i><i></i>
+          </div>
+          <form id="signup-form">
+            <div class="field">
+              <label for="full-name">Full name</label
+              ><input
+                id="full-name"
+                name="name"
+                autocomplete="name"
+                placeholder="As shown on your ID"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="email">Email</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="country">Country</label
+                ><select id="country" name="country" required>
+                  <option value="GB">United Kingdom</option>
+                  <option value="CA">Canada</option>
+                  <option value="US">United States</option>
+                  <option value="NG">Nigeria</option>
+                  <option value="GH">Ghana</option>
+                  <option value="KE">Kenya</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label
+                ><input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="Phone number"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="password">Create password</label
+              ><input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="At least 8 characters"
+                required
+              />
+            </div>
+            <label class="terms"
+              ><input type="checkbox" required /><span
+                >I agree to the <a href="#terms">terms</a> and
+                <a href="#privacy">privacy notice</a>.</span
+              ></label
+            >
+            <button class="button" type="submit">Continue</button>
+            <p class="error" id="signup-error" role="alert"></p>
+          </form>
+          <p class="switch">
+            Already have an account?
+            <button type="button" data-show="login">Log in</button>
+          </p>
+        </section>
+        <section class="card hidden" id="verify" aria-labelledby="verify-title">
+          <h1 id="verify-title">Verify your identity</h1>
+          <p class="intro">
+            Choose a document to continue. Requirements vary by country.
+          </p>
+          <div class="step-label">Step 2 of 3 · Identity check</div>
+          <div class="progress" aria-label="Step 2 of 3">
+            <i class="active"></i><i class="active"></i><i></i>
+          </div>
+          <div
+            class="doc-options"
+            role="group"
+            aria-label="Choose a document type"
+          >
+            <button
+              class="doc-choice"
+              type="button"
+              aria-pressed="true"
+              data-doc="Passport"
+            >
+              Passport<small>Photo page</small></button
+            ><button
+              class="doc-choice"
+              type="button"
+              aria-pressed="false"
+              data-doc="Driver’s licence"
+            >
+              Driver’s licence<small>Front and back</small></button
+            ><button
+              class="doc-choice"
+              type="button"
+              aria-pressed="false"
+              data-doc="National ID"
+            >
+              National ID<small>Front and back</small>
+            </button>
+          </div>
+          <label class="upload" for="document"
+            ><span
+              >＋<br />Drop a photo of your document here<br />or choose a file
+              <span class="file-name" id="file-name"></span></span
+            ><input
+              id="document"
+              type="file"
+              accept="image/*,.pdf"
+              aria-label="Choose a document photo or PDF"
+          /></label>
+          <p class="notice">
+            For this prototype, your file stays in this browser and isn’t
+            submitted for verification.
+          </p>
+          <div class="actions">
+            <button class="outline" type="button" id="back">Back</button
+            ><button class="button" type="button" id="finish">Continue</button>
+          </div>
+          <p class="error" id="verify-error" role="alert"></p>
+        </section>
+        <section
+          class="card hidden"
+          id="complete"
+          aria-labelledby="complete-title"
+        >
+          <h1 id="complete-title">You’re all set</h1>
+          <p class="intro">
+            Your account setup is complete. Pick up where you like.
+          </p>
+          <div class="step-label">Step 3 of 3 · Complete</div>
+          <div class="progress" aria-label="Step 3 of 3">
+            <i class="active"></i><i class="active"></i><i class="active"></i>
+          </div>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <p class="success-copy" id="welcome">
+            Welcome aboard. Your account is ready.
+          </p>
+          <div class="products">
+            <div class="product">Accounts</div>
+            <div class="product">Credit</div>
+            <div class="product">Savings</div>
+            <div class="product">eSIM</div>
+          </div>
+          <button class="button" type="button" id="home">Go to home</button
+          ><button
+            class="outline button secondary"
+            type="button"
+            id="add-money"
+          >
+            Add money first
+          </button>
+        </section>
+        <section class="card hidden" id="login" aria-labelledby="login-title">
+          <h1 id="login-title">Welcome back</h1>
+          <p class="intro">Log in to send, hold and exchange money.</p>
+          <form id="login-form">
+            <div class="field">
+              <label for="login-email">Email or phone</label
+              ><input
+                id="login-email"
+                type="text"
+                autocomplete="username"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label
+              ><input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Your password"
+                required
+              />
+            </div>
+            <p style="text-align: right; margin: 12px 0 20px; font-size: 13px">
+              <a class="inline-link" href="#forgot">Forgot password?</a>
+            </p>
+            <button class="button" type="submit">Log in</button>
+            <p class="error" id="login-error" role="alert"></p>
+          </form>
+          <div class="divider">or</div>
+          <button
+            class="outline"
+            style="width: 100%"
+            type="button"
+            id="passkey"
+          >
+            Continue with a passkey
+          </button>
+          <p class="switch">
+            New to LemFi?
+            <button type="button" data-show="signup">Create an account</button>
+          </p>
+        </section>
+      </main>
+    </div>
+    <div class="app-view app-hidden" id="app-view">
+      <div class="app-layout">
+        <aside class="app-side">
+          <div class="app-logo">LEMFI</div>
+          <div class="app-concept">UNOFFICIAL CONCEPT</div>
+          <nav class="app-nav" aria-label="Main navigation">
+            <button class="active" data-page="dashboard">⌂　Home</button
+            ><button data-page="send-amount">➤　Send</button
+            ><button data-page="request">↙　Request</button
+            ><button data-page="accounts">▤　Accounts</button
+            ><button data-page="credit">◉　Credit</button
+            ><button data-page="savings">⊕　Savings</button
+            ><button data-page="esim">▣　eSIM</button
+            ><button data-page="cards">▱　Cards</button
+            ><button data-page="activity">⌁　Activity</button
+            ><button data-page="profile">♙　Profile</button>
+          </nav>
+          <div class="support-box">
+            <strong>Need help with a transfer?</strong>
+            <p>Support is available 24/7 in the app and by email.</p>
+            <button
+              type="button"
+              onclick="alert('Support is not connected in this prototype.')"
+            >
+              Contact support
+            </button>
+          </div>
+        </aside>
+        <main class="app-main">
+          <section class="app-page" id="page-dashboard">
+            <header class="app-top">
+              <div>
+                <h1>Welcome back</h1>
+                <p class="app-subtitle">
+                  Send, hold and exchange money across borders.
+                </p>
+              </div>
+              <div class="app-tools">
+                <input
+                  class="app-search"
+                  placeholder="Search transfers and recipients"
+                  aria-label="Search"
+                /><button class="bell" aria-label="Notifications">♧</button>
+              </div>
+            </header>
+            <div class="app-grid">
+              <section class="balance">
+                <div class="currencies">
+                  <span>GBP</span><span>USD</span><span>CAD</span
+                  ><span>EUR</span>
+                </div>
+                <div class="balance-label">GBP balance</div>
+                <p class="balance-amount">£2,480.00</p>
+                <p class="balance-caption">Available Funds</p>
+                <div class="quick-actions">
+                  <button data-go="send-amount">Send</button
+                  ><button data-action="add-money">Add money</button
+                  ><button data-action="exchange">Exchange</button
+                  ><button data-go="request">Request</button>
+                </div>
+              </section>
+              <section class="panel send-panel">
+                <h2>Send money</h2>
+                <div class="amount-label">You send</div>
+                <div class="amount-box">
+                  <input
+                    id="dash-amount"
+                    type="number"
+                    min="1"
+                    value="500.00"
+                    aria-label="Amount to send"
+                  /><span>GBP</span>
+                </div>
+                <div class="amount-label">They receive</div>
+                <div class="amount-box">
+                  <input
+                    id="dash-receive"
+                    value="625.00"
+                    readonly
+                    aria-label="Recipient amount"
+                  /><span>USD</span>
+                </div>
+                <div class="rate-lines">
+                  <div><span>Example rate</span><b>1 GBP = 1.25 USD</b></div>
+                  <div><span>Transfer fee</span><b>£0.00</b></div>
+                  <div><span>Arrives</span><b>In minutes</b></div>
+                </div>
+                <button class="button" data-go="send-amount">
+                  Continue to recipient
+                </button>
+              </section>
+            </div>
+            <div class="stat-row">
+              <div class="stat">
+                Accounts<strong>£2,480.00</strong><small>4 currencies</small>
+              </div>
+              <div class="stat">
+                Credit<strong>£500.00</strong><small>available</small>
+              </div>
+              <div class="stat">
+                Savings<strong>£1,250.00</strong><small>saved</small>
+              </div>
+              <div class="stat">
+                eSIM<strong>3.2 GB</strong><small>data left</small>
+              </div>
+              <div class="stat">
+                Cash<strong>£120.00</strong><small>example</small>
+              </div>
+            </div>
+            <div class="promo-row">
+              <section class="panel promo">
+                <small>ZERO TRANSFER FEES</small>
+                <h2>Move money home without the extra cost.</h2>
+              </section>
+              <section class="panel promo">
+                <h2 style="font-size: 23px">Invite a friend, earn a reward</h2>
+                <p>
+                  Share your link. You both earn when their first transfer
+                  completes.
+                </p>
+                <button
+                  class="button"
+                  style="width: auto; padding: 0 20px; height: 44px"
+                >
+                  Share link
+                </button>
+                <button class="outline" style="height: 44px">Copy code</button>
+              </section>
+            </div>
+            <section class="panel activity">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <h2>Recent activity</h2>
+                <small style="color: var(--muted)">Example data</small>
+              </div>
+              <div class="activity-head">
+                <span>RECIPIENT</span><span>PAYOUT</span><span>SENT</span
+                ><span>RECEIVED</span><span>STATUS</span>
+              </div>
+              <div class="activity-row">
+                <b>Maya D.</b><span>Bank account</span><span>£500.00</span
+                ><span>$625.00</span><span class="status">● Delivered</span>
+              </div>
+              <div class="activity-row">
+                <b>Daniel K.</b><span>Mobile wallet</span><span>£120.00</span
+                ><span>$150.00</span><span class="status">● Processing</span>
+              </div>
+              <div class="activity-row">
+                <b>Priya S.</b><span>Bank account</span><span>£75.00</span
+                ><span>$93.75</span><span class="status">● Delivered</span>
+              </div>
+              <div class="activity-row">
+                <b>Joy M.</b><span>LemFi tag</span><span>£40.00</span
+                ><span>$50.00</span><span class="status">Failed</span>
+              </div>
+            </section>
+          </section>
+          <section class="app-page app-hidden" id="page-send-amount">
+            <header class="app-top">
+              <div>
+                <h1>Send money</h1>
+                <p class="app-subtitle">
+                  Step 1 of 4: how much do you want to send?
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="send-columns">
+              <section class="panel flow-panel">
+                <div class="steps" data-step-indicator></div>
+                <h2>How much are you sending?</h2>
+                <div class="row">
+                  <div class="app-field">
+                    <label for="send-amount">You send</label>
+                    <div class="amount-box">
+                      <input
+                        id="send-amount"
+                        type="number"
+                        min="1"
+                        value="500.00"
+                      /><span>GBP</span>
+                    </div>
+                  </div>
+                  <div class="app-field">
+                    <label for="receive-amount">They receive</label>
+                    <div class="amount-box">
+                      <input id="receive-amount" value="625.00" readonly /><span
+                        id="receive-currency"
+                        >USD</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="choice-row currency-options">
+                  <button class="choice selected" data-currency="USD">
+                    GBP → USD</button
+                  ><button class="choice" data-currency="NGN">GBP → NGN</button
+                  ><button class="choice" data-currency="EUR">GBP → EUR</button>
+                </div>
+                <p class="notice">Example rate. No fee on this transfer.</p>
+                <div class="flow-actions">
+                  <button class="outline" data-go="dashboard">Cancel</button
+                  ><button class="button" data-go="send-recipient">
+                    Continue to recipient
+                  </button>
+                </div>
+              </section>
+              <aside class="panel summary" data-summary></aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-send-recipient">
+            <header class="app-top">
+              <div>
+                <h1>Send money</h1>
+                <p class="app-subtitle">
+                  Step 2 of 4: tell us where the money is going.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="send-columns">
+              <section class="panel flow-panel">
+                <div class="steps" data-step-indicator></div>
+                <h2>Recipient details</h2>
+                <p class="amount-label">Payout method</p>
+                <div class="choice-row payout-options">
+                  <button class="choice selected" data-payout="Bank account">
+                    Bank account<small>Arrives in minutes</small></button
+                  ><button class="choice" data-payout="Mobile wallet">
+                    Mobile wallet<small>Arrives in minutes</small></button
+                  ><button class="choice" data-payout="LemFi tag">
+                    LemFi tag<small>Arrives in seconds</small>
+                  </button>
+                </div>
+                <div class="app-field">
+                  <label for="recipient-name">Full name</label
+                  ><input id="recipient-name" value="Amara O." />
+                </div>
+                <div class="row">
+                  <div class="app-field">
+                    <label for="bank-name">Bank</label
+                    ><input id="bank-name" value="Example Bank" />
+                  </div>
+                  <div class="app-field">
+                    <label for="account-number">Account number</label
+                    ><input id="account-number" value="0123456789" />
+                  </div>
+                </div>
+                <label class="terms"
+                  ><input type="checkbox" /><span
+                    >Save this recipient for next time</span
+                  ></label
+                >
+                <div class="flow-actions">
+                  <button class="outline" data-go="send-amount">Back</button
+                  ><button class="button" data-go="send-delivery">
+                    Continue to delivery
+                  </button>
+                </div>
+              </section>
+              <aside class="panel summary" data-summary></aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-send-delivery">
+            <header class="app-top">
+              <div>
+                <h1>Send money</h1>
+                <p class="app-subtitle">
+                  Step 3 of 4: choose how fast it arrives.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="send-columns">
+              <section class="panel flow-panel">
+                <div class="steps" data-step-indicator></div>
+                <h2>Choose delivery</h2>
+                <div class="choice-row delivery-options">
+                  <button
+                    class="choice selected"
+                    data-delivery="Instant"
+                    data-arrival="In minutes"
+                  >
+                    Instant<small>Arrives in minutes · Fee £0.00</small></button
+                  ><button
+                    class="choice"
+                    data-delivery="Standard"
+                    data-arrival="In 1 business day"
+                  >
+                    Standard<small
+                      >Arrives in 1 business day · Fee £0.00</small
+                    ></button
+                  ><button
+                    class="choice"
+                    data-delivery="Scheduled"
+                    data-arrival="Scheduled"
+                  >
+                    Scheduled<small>Pick a date · Fee £0.00</small>
+                  </button>
+                </div>
+                <label class="terms"
+                  ><input id="notify-recipient" type="checkbox" /><span
+                    >Notify <span class="recipient-inline">Amara O.</span> when
+                    the money arrives</span
+                  ></label
+                >
+                <div class="flow-actions">
+                  <button class="outline" data-go="send-recipient">Back</button
+                  ><button class="button" data-go="send-review">
+                    Continue to review
+                  </button>
+                </div>
+              </section>
+              <aside class="panel summary" data-summary></aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-send-review">
+            <header class="app-top">
+              <div>
+                <h1>Send money</h1>
+                <p class="app-subtitle">
+                  Step 4 of 4: check everything before you send.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="send-columns">
+              <section class="panel flow-panel">
+                <div class="steps" data-step-indicator></div>
+                <h2>Review and confirm</h2>
+                <div class="panel" style="padding: 17px; margin-bottom: 14px">
+                  <small style="color: var(--muted)">Recipient</small
+                  ><br /><strong class="recipient-inline">Amara O.</strong
+                  ><br /><small style="color: var(--muted)"
+                    >Account Number ·
+                    <span id="review-account">0123456789</span></small
+                  >
+                </div>
+                <div class="panel" style="padding: 17px">
+                  <small style="color: var(--muted)">Delivery</small
+                  ><br /><strong
+                    ><span id="review-delivery">Instant</span> ·
+                    <span class="arrival-inline"
+                      >arrives in minutes</span
+                    ></strong
+                  >
+                </div>
+                <p class="notice" style="margin-top: 20px">
+                  By confirming you agree to the transfer terms. Placeholder
+                  copy.
+                </p>
+                <div class="flow-actions">
+                  <button class="outline" data-go="send-delivery">Back</button
+                  ><button class="button" id="confirm-transfer">
+                    Confirm and send
+                  </button>
+                </div>
+              </section>
+              <aside class="panel summary" data-summary></aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-transfer-success">
+            <header class="app-top">
+              <div>
+                <h1>Transfer complete</h1>
+                <p class="app-subtitle">Your money is on its way.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="panel">
+              <div class="center-result">
+                <div class="result-icon">✓</div>
+                <h2>Money sent</h2>
+                <p>
+                  <span class="sent-amount">£500.00</span> to
+                  <span class="recipient-inline">Amara O.</span> · Arrives in
+                  minutes
+                </p>
+              </div>
+              <div class="result-detail">
+                <span>Reference</span><strong>LF-48213</strong>
+              </div>
+              <div class="result-detail">
+                <span>They receive</span
+                ><strong class="receive-inline">625.00 USD</strong>
+              </div>
+              <div class="result-detail">
+                <span>Fee</span><strong>£0.00</strong>
+              </div>
+              <div class="result-detail">
+                <span>Status</span><strong>Processing</strong>
+              </div>
+              <div class="result-buttons">
+                <button class="button" id="view-receipt">View receipt</button
+                ><button class="outline" data-go="send-amount">
+                  Send again</button
+                ><button class="outline" data-go="dashboard">
+                  Back to Home
+                </button>
+              </div>
+            </section>
+          </section>
+          <section class="app-page app-hidden" id="page-transfer-failure">
+            <header class="app-top">
+              <div>
+                <h1>Transfer not sent</h1>
+                <p class="app-subtitle">
+                  Something went wrong. You have not been charged.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="panel">
+              <div class="center-result">
+                <div class="result-icon">×</div>
+                <h2>Not sent</h2>
+                <p>
+                  <span class="sent-amount">£500.00</span> to
+                  <span class="recipient-inline">Amara O.</span> · Your money is
+                  safe. Nothing was taken.
+                </p>
+              </div>
+              <div class="summary-note">
+                <strong>What happened:</strong> The bank could not accept this
+                account number (example error). Check the details and try again.
+              </div>
+              <div class="result-buttons">
+                <button class="button" data-go="send-review">Try again</button
+                ><button class="outline" data-go="send-recipient">
+                  Edit recipient</button
+                ><button
+                  class="outline"
+                  onclick="alert('Support is not connected in this prototype.')"
+                >
+                  Contact support
+                </button>
+              </div>
+            </section>
+          </section>
+          <section class="app-page app-hidden" id="page-request">
+            <header class="app-top">
+              <div>
+                <button
+                  class="outline"
+                  style="height: 34px; margin-bottom: 10px"
+                  data-go="dashboard"
+                >
+                  ‹ Home
+                </button>
+                <h1>Request money</h1>
+                <p class="app-subtitle">Ask someone to pay you.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="request-grid">
+              <section class="panel request-card">
+                <h2>Request money</h2>
+                <div class="app-field">
+                  <label for="request-from">Request from</label
+                  ><input id="request-from" value="Amara O." />
+                </div>
+                <div class="row">
+                  <div class="app-field">
+                    <label for="request-amount">Amount</label
+                    ><input id="request-amount" type="number" value="50.00" />
+                  </div>
+                  <div class="app-field">
+                    <label for="request-currency">Currency</label
+                    ><select id="request-currency">
+                      <option>GBP</option>
+                      <option>USD</option>
+                      <option>CAD</option>
+                      <option>EUR</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="app-field">
+                  <label for="request-note">Note (optional)</label
+                  ><input id="request-note" value="Dinner split" />
+                </div>
+                <div class="flow-actions">
+                  <button class="outline" data-go="dashboard">Cancel</button
+                  ><button class="button" id="send-request">
+                    Send request
+                  </button>
+                </div>
+              </section>
+              <aside class="panel">
+                <h2>How it works</h2>
+                <ol class="how-list">
+                  <li>They get a request to pay you.</li>
+                  <li>They approve it in the app.</li>
+                  <li>The money lands in your GBP account.</li>
+                </ol>
+              </aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-accounts">
+            <header class="app-top">
+              <div>
+                <h1>Accounts</h1>
+                <p class="app-subtitle">
+                  Hold and manage money in several currencies.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="feature-hero">
+              <small>ACCOUNTS · EXAMPLE FIGURES</small>
+              <div class="feature-total">£2,480.00</div>
+              <p>Total across 4 currency accounts · example figure</p>
+              <button class="button" data-action="add-money">Add money</button
+              ><button class="outline" data-action="exchange">Exchange</button
+              ><button class="outline" id="account-request-details">
+                Request details
+              </button>
+            </section>
+            <div class="feature-grid">
+              <section class="panel">
+                <h2>Your currency accounts</h2>
+                <div class="data-row">
+                  <div><b>GBP</b><small>Main account</small></div>
+                  <strong>£2,480.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>USD</b><small>Dollar account</small></div>
+                  <strong>$320.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>CAD</b><small>Canadian dollar account</small></div>
+                  <strong>C$0.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>EUR</b><small>Euro account</small></div>
+                  <strong>€150.00</strong>
+                </div>
+              </section>
+              <section class="panel">
+                <h2>GBP account details</h2>
+                <div class="data-row">
+                  <div>
+                    <b>Account holder</b
+                    ><small id="account-holder">Your name</small>
+                  </div>
+                </div>
+                <div class="data-row">
+                  <div><b>Sort code</b></div>
+                  <strong>00-00-00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Account number</b></div>
+                  <strong>00000000</strong>
+                </div>
+                <button class="button" id="copy-account">Copy details</button
+                ><button class="outline" data-go="accounts">
+                  Add a currency
+                </button>
+              </section>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-savings">
+            <header class="app-top">
+              <div>
+                <h1>Savings</h1>
+                <p class="app-subtitle">Set goals and put money aside.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="feature-hero">
+              <small>SAVINGS · EXAMPLE FIGURE</small>
+              <div class="feature-total">£1,250.00</div>
+              <p>Total saved · example figure</p>
+              <button class="button" id="add-savings" data-action="add-savings">Add to savings</button
+              ><button class="outline" id="withdraw-savings">Withdraw</button>
+            </section>
+            <div class="feature-grid">
+              <section class="panel">
+                <h2>Your goals <small>Example data</small></h2>
+                <div class="goal">
+                  <div><b>Emergency fund</b><strong>80%</strong></div>
+                  <small>£800.00 of £1,000.00</small>
+                  <div class="progress-track"><i style="width: 80%"></i></div>
+                </div>
+                <div class="goal">
+                  <div><b>Family trip</b><strong>22%</strong></div>
+                  <small>£450.00 of £2,000.00</small>
+                  <div class="progress-track"><i style="width: 22%"></i></div>
+                </div>
+              </section>
+              <section class="panel">
+                <h2>Auto-save</h2>
+                <div class="data-row">
+                  <div><b>Round-ups</b><small>Save spare change</small></div>
+                  <strong>On</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Weekly deposit</b><small>Every Monday</small></div>
+                  <strong>£20.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Interest rate</b><small>Shown in the app</small></div>
+                  <strong>1.05%</strong>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-activity">
+            <header class="app-top">
+              <div>
+                <h1>Activity</h1>
+                <p class="app-subtitle">Every transfer in one place.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="stat-row activity-stats">
+              <div class="stat">Sent this month<strong>£735.00</strong></div>
+              <div class="stat">Delivered<strong>2</strong></div>
+              <div class="stat">Processing<strong>1</strong></div>
+            </div>
+            <section class="panel activity activity-full">
+              <div class="activity-controls">
+                <div class="activity-filters">
+                  <button class="filter active" data-filter="All">All</button
+                  ><button class="filter" data-filter="Sent">Sent</button
+                  ><button class="filter" data-filter="Received">
+                    Received</button
+                  ><button class="filter" data-filter="Failed">Failed</button>
+                </div>
+                <button class="filter error-preview" data-go="activity-error">
+                  Connection issue?</button
+                ><input
+                  class="app-search activity-search"
+                  placeholder="Search transfers and recipients"
+                  aria-label="Search activity"
+                />
+              </div>
+              <div class="activity-head">
+                <span>DATE</span><span>RECIPIENT</span><span>PAYOUT</span
+                ><span>SENT</span><span>RECEIVED</span><span>STATUS</span>
+              </div>
+              <div class="activity-row" data-status="Delivered">
+                <span>18 Nov</span><b>Maya D.</b><span>Bank account</span
+                ><span>£500.00</span><span>$625.00</span
+                ><span class="status">● Delivered</span>
+              </div>
+              <div class="activity-row" data-status="Processing">
+                <span>16 Nov</span><b>Daniel K.</b><span>Mobile wallet</span
+                ><span>£120.00</span><span>$150.00</span
+                ><span class="status">● Processing</span>
+              </div>
+              <div class="activity-row" data-status="Delivered">
+                <span>12 Nov</span><b>Priya S.</b><span>Bank account</span
+                ><span>£75.00</span><span>$93.75</span
+                ><span class="status">● Delivered</span>
+              </div>
+              <div class="activity-row" data-status="Failed">
+                <span>09 Nov</span><b>Joy M.</b><span>LemFi tag</span
+                ><span>£40.00</span><span>$50.00</span
+                ><span class="status">Failed</span>
+              </div>
+              <div class="activity-row" data-status="Delivered">
+                <span>03 Nov</span><b>Amara O.</b><span>Bank account</span
+                ><span>£200.00</span><span>$250.00</span
+                ><span class="status">● Delivered</span>
+              </div>
+            </section>
+          </section>
+          <section class="app-page app-hidden" id="page-cards">
+            <header class="app-top">
+              <div>
+                <h1>Cards</h1>
+                <p class="app-subtitle">
+                  Spend your balance online and in store.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="feature-grid cards-grid">
+              <div>
+                <section class="virtual-card">
+                  <b>LEMFI</b><span id="card-number">•••• •••• •••• 4821</span>
+                  <div>
+                    <span id="cardholder">Account holder</span
+                    ><span>12/29</span>
+                  </div>
+                </section>
+                <div class="card-actions">
+                  <button class="outline" id="freeze-card" data-action="freeze-card">Freeze card</button
+                  ><button class="outline" id="show-card">Show details</button
+                  ><button class="button" id="add-wallet">Add to wallet</button>
+                </div>
+                <section class="panel">
+                  <h2>Spending limit</h2>
+                  <div class="limit-line">
+                    <span>£320.00 spent today</span
+                    ><span>£1,000.00 daily limit</span>
+                  </div>
+                  <div class="progress-track"><i style="width: 32%"></i></div>
+                </section>
+              </div>
+              <div>
+                <section class="panel">
+                  <h2>Card activity</h2>
+                  <div class="data-row">
+                    <span>Grocery store</span><b>£42.10</b>
+                  </div>
+                  <div class="data-row">
+                    <span>Online subscription</span><b>£9.99</b>
+                  </div>
+                  <div class="data-row"><span>Transport</span><b>£3.40</b></div>
+                  <div class="data-row">
+                    <span>Restaurant</span><b>£36.75</b>
+                  </div>
+                  <div class="data-row">
+                    <span>Online shopping</span><b>£228.00</b>
+                  </div>
+                </section>
+                <section class="panel tap-panel">
+                  <div>
+                    <h2>Tap to pay</h2>
+                    <p>
+                      Hold your phone or watch near the reader. Ready in
+                      seconds.
+                    </p>
+                  </div>
+                  <button class="button" id="tap-enable">Enable</button>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-credit">
+            <header class="app-top">
+              <div>
+                <h1>Credit</h1>
+                <p class="app-subtitle">
+                  Borrow when you need to and repay on your schedule.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="feature-hero">
+              <small>CREDIT · EXAMPLE LIMIT</small>
+              <div class="feature-total">£500.00</div>
+              <p>Available to borrow · example limit</p>
+              <button class="button" id="use-credit">Use credit</button
+              ><button class="outline" id="repay-credit" data-action="repay-credit">Repay</button>
+            </section>
+            <div class="feature-grid">
+              <section class="panel">
+                <h2>Your limit</h2>
+                <div class="data-row">
+                  <div><b>Limit</b><small>Set by LemFi · example</small></div>
+                  <strong>£500.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Used</b><small>20% of limit</small></div>
+                  <strong>£100.00</strong>
+                </div>
+                <div class="progress-track"><i style="width: 20%"></i></div>
+                <div class="data-row">
+                  <div><b>Next repayment</b><small>Due 1 Dec</small></div>
+                  <strong>£25.00</strong>
+                </div>
+              </section>
+              <section class="panel">
+                <h2>How it works</h2>
+                <div class="data-row"><b>1　Check your available limit</b></div>
+                <div class="data-row"><b>2　Borrow what you need</b></div>
+                <div class="data-row"><b>3　Repay on schedule</b></div>
+              </section>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-esim">
+            <header class="app-top">
+              <div>
+                <h1>eSIM</h1>
+                <p class="app-subtitle">Mobile data for when you travel.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="feature-hero">
+              <small>ESIM</small>
+              <h2>Stay connected abroad</h2>
+              <p>Pick a data plan before you travel. Example plans below.</p>
+              <button class="button" id="browse-esim" data-action="browse-esim">Browse plans</button
+              ><button class="outline" id="install-esim">Install eSIM</button>
+            </section>
+            <div class="feature-grid">
+              <section class="panel" id="esim-data-plans">
+                <h2>Data plans</h2>
+                <div class="data-row">
+                  <div><b>Europe</b><small>5 GB · 30 days</small></div>
+                  <strong>£9.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Africa</b><small>3 GB · 30 days</small></div>
+                  <strong>£8.00</strong>
+                </div>
+                <div class="data-row">
+                  <div><b>Global</b><small>10 GB · 30 days</small></div>
+                  <strong>£20.00</strong>
+                </div>
+              </section>
+              <section class="panel">
+                <h2>Install in 3 steps</h2>
+                <div class="qr-placeholder">QR code</div>
+                <div class="data-row">1　Choose a plan</div>
+                <div class="data-row">2　Scan the QR code</div>
+                <div class="data-row">3　Turn on data roaming</div>
+              </section>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-profile">
+            <header class="app-top">
+              <div>
+                <h1>Profile</h1>
+                <p class="app-subtitle">
+                  Your details, security and preferences.
+                </p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="feature-grid profile-grid">
+              <section class="panel">
+                <div class="profile-heading">
+                  <div class="profile-avatar" id="profile-initials">U</div>
+                  <div>
+                    <h2 id="profile-name">Your account</h2>
+                    <span class="status">Signed in</span>
+                  </div>
+                </div>
+                <div class="data-row">
+                  <span>Email</span><strong id="profile-email">—</strong>
+                </div>
+                <div class="data-row">
+                  <span>Phone</span><strong>Not added</strong>
+                </div>
+                <div class="data-row">
+                  <span>Country</span><strong>Not added</strong>
+                </div>
+                <button class="outline" id="edit-profile">Edit details</button>
+              </section>
+              <div>
+                <section class="panel">
+                  <h2>Security</h2>
+                  <div class="data-row">
+                    PIN for payments <strong>On</strong>
+                  </div>
+                  <div class="data-row">
+                    Biometric login <strong>On</strong>
+                  </div>
+                  <div class="data-row">
+                    Transfer alerts <strong>Off</strong>
+                  </div>
+                </section>
+                <section class="panel">
+                  <h2>Preferences</h2>
+                  <div class="data-row">Home currency <strong>GBP</strong></div>
+                  <div class="data-row">Language <strong>English</strong></div>
+                  <div class="data-row">
+                    Notifications <strong>Push and email</strong>
+                  </div>
+                  <button class="outline" id="sign-out">Log out</button>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-transaction">
+            <header class="app-top">
+              <div>
+                <button class="outline back-chip" data-go="activity">
+                  ‹ Activity
+                </button>
+                <h1>Transaction</h1>
+                <p class="app-subtitle">Everything about this transfer.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <div class="transaction-grid">
+              <section class="panel transaction-details">
+                <h2>
+                  Transfer to <span class="transaction-recipient">Maya D.</span>
+                </h2>
+                <div class="transaction-amount">
+                  <span class="transaction-sent">£500.00</span
+                  ><span class="status">● Delivered</span>
+                </div>
+                <div class="data-row">
+                  <span>Payout</span><strong>Bank account · TD Bank</strong>
+                </div>
+                <div class="data-row">
+                  <span>They got</span
+                  ><strong class="transaction-received">$625.00 USD</strong>
+                </div>
+                <div class="data-row">
+                  <span>Rate</span><strong>1 GBP = 1.25 USD</strong>
+                </div>
+                <div class="data-row">
+                  <span>Fee</span><strong>£0.00</strong>
+                </div>
+                <div class="data-row">
+                  <span>Reference</span><strong>LF-48213</strong>
+                </div>
+                <div class="result-buttons">
+                  <button class="button" data-go="receipt">View receipt</button
+                  ><button class="outline" data-go="send-amount">
+                    Send again</button
+                  ><button class="outline" id="report-transfer">
+                    Report a problem
+                  </button>
+                </div>
+              </section>
+              <aside class="panel">
+                <h2>Progress</h2>
+                <div class="timeline">
+                  <div><b>Sent</b><small>18 Nov · 9:41</small></div>
+                  <div><b>Processing</b><small>18 Nov · 9:42</small></div>
+                  <div><b>Delivered</b><small>18 Nov · 9:43</small></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+          <section class="app-page app-hidden" id="page-receipt">
+            <header class="app-top">
+              <div>
+                <button class="outline back-chip" data-go="transaction">
+                  ‹ Transaction
+                </button>
+                <h1>Receipt</h1>
+                <p class="app-subtitle">Keep this for your records.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="panel receipt-panel">
+              <h2>Receipt</h2>
+              <div class="transaction-amount">
+                <span class="transaction-sent">£500.00</span
+                ><span class="status">● Delivered</span>
+              </div>
+              <div class="data-row">
+                <span>To</span
+                ><strong class="transaction-recipient">Maya D.</strong>
+              </div>
+              <div class="data-row">
+                <span>Payout</span><strong>Bank account · Example Bank</strong>
+              </div>
+              <div class="data-row">
+                <span>They got</span
+                ><strong class="transaction-received">$625.00 USD</strong>
+              </div>
+              <div class="data-row">
+                <span>Rate</span><strong>1 GBP = 1.25 USD</strong>
+              </div>
+              <div class="data-row"><span>Fee</span><strong>£0.00</strong></div>
+              <div class="data-row">
+                <span>Date</span><strong>18 Nov · 9:41</strong>
+              </div>
+              <div class="data-row">
+                <span>Reference</span><strong>LF-48213 (example)</strong>
+              </div>
+              <div class="result-buttons">
+                <button class="button" id="download-receipt">
+                  Download PDF</button
+                ><button class="outline" id="share-receipt">Share</button
+                ><button class="outline" data-go="activity">Done</button>
+              </div>
+            </section>
+          </section>
+          <section class="app-page app-hidden" id="page-activity-error">
+            <header class="app-top">
+              <div>
+                <h1>Activity</h1>
+                <p class="app-subtitle">Every transfer in one place.</p>
+              </div>
+              <button class="bell" aria-label="Notifications">♧</button>
+            </header>
+            <section class="panel activity-error-panel">
+              <div class="activity-filters">
+                <button class="filter">All</button
+                ><button class="filter">Sent</button
+                ><button class="filter">Received</button
+                ><button class="filter">Failed</button>
+              </div>
+              <div class="load-error">
+                <strong>We could not load your activity.</strong> Check your
+                connection and try again.<button
+                  class="outline"
+                  id="retry-activity"
+                >
+                  Try again
+                </button>
+              </div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog class="action-dialog" id="action-dialog" aria-labelledby="action-title"><div class="action-sheet"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="action-content"></div></div></dialog>
+  <script type="module" src="app.js"></script>
+    </body>
 </html>
