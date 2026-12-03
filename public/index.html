@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=palette-2" />
+    <link rel="stylesheet" href="styles.css?v=foundation-components-1" />
   </head>
   <body>
     <div class="shell">
@@ -268,18 +268,17 @@
       <div class="app-layout">
         <aside class="app-side">
           <div class="app-logo">LEMFI</div>
-          <div class="app-concept">UNOFFICIAL CONCEPT</div>
           <nav class="app-nav" aria-label="Main navigation">
-            <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
-            <button data-page="send-amount"><span class="nav-icon">➤</span><span class="nav-label">Send</span></button>
-            <button data-page="request"><span class="nav-icon">↙</span><span class="nav-label">Request</span></button>
-            <button data-page="accounts"><span class="nav-icon">▤</span><span class="nav-label">Accounts</span></button>
-            <button data-page="credit"><span class="nav-icon">◉</span><span class="nav-label">Credit</span></button>
-            <button data-page="savings"><span class="nav-icon">⊕</span><span class="nav-label">Savings</span></button>
-            <button data-page="esim"><span class="nav-icon">▣</span><span class="nav-label">eSIM</span></button>
-            <button data-page="cards"><span class="nav-icon">▱</span><span class="nav-label">Cards</span></button>
-            <button data-page="activity"><span class="nav-icon">∿</span><span class="nav-label">Activity</span></button>
-            <button data-page="profile"><span class="nav-icon">♙</span><span class="nav-label">Profile</span></button>
+            <button class="active" data-page="dashboard"><span class="nav-icon"><img src="icons/nav-home.svg" alt="" aria-hidden="true"></span><span class="nav-label">Home</span></button>
+            <button data-page="send-amount"><span class="nav-icon"><img src="icons/nav-send.svg" alt="" aria-hidden="true"></span><span class="nav-label">Send</span></button>
+            <button data-page="request"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 20"/><path d="M4 10v10h10"/></svg></span><span class="nav-label">Request</span></button>
+            <button data-page="accounts"><span class="nav-icon"><img src="icons/nav-accounts.svg" alt="" aria-hidden="true"></span><span class="nav-label">Accounts</span></button>
+            <button data-page="credit"><span class="nav-icon"><img src="icons/nav-credit.svg" alt="" aria-hidden="true"></span><span class="nav-label">Credit</span></button>
+            <button data-page="savings"><span class="nav-icon"><img src="icons/nav-savings.svg" alt="" aria-hidden="true"></span><span class="nav-label">Savings</span></button>
+            <button data-page="esim"><span class="nav-icon"><img src="icons/nav-esim.svg" alt="" aria-hidden="true"></span><span class="nav-label">eSIM</span></button>
+            <button data-page="cards"><span class="nav-icon"><img src="icons/nav-cards.svg" alt="" aria-hidden="true"></span><span class="nav-label">Cards</span></button>
+            <button data-page="activity"><span class="nav-icon"><img src="icons/nav-activity.svg" alt="" aria-hidden="true"></span><span class="nav-label">Activity</span></button>
+            <button data-page="profile"><span class="nav-icon"><img src="icons/nav-profile.svg" alt="" aria-hidden="true"></span><span class="nav-label">Profile</span></button>
           </nav>
           <div class="support-box">
             <strong>Need help with a transfer?</strong>
@@ -306,7 +305,7 @@
                   class="app-search"
                   placeholder="Search transfers and recipients"
                   aria-label="Search"
-                /><button class="bell" aria-label="Notifications">♧</button>
+                /><button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
               </div>
             </header>
             <div class="app-grid">
@@ -434,7 +433,7 @@
                   Step 1 of 4: how much do you want to send?
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="send-columns">
               <section class="panel flow-panel">
@@ -487,7 +486,7 @@
                   Step 2 of 4: tell us where the money is going.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="send-columns">
               <section class="panel flow-panel">
@@ -540,7 +539,7 @@
                   Step 3 of 4: choose how fast it arrives.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="send-columns">
               <section class="panel flow-panel">
@@ -593,7 +592,7 @@
                   Step 4 of 4: check everything before you send.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="send-columns">
               <section class="panel flow-panel">
@@ -636,7 +635,7 @@
                 <h1>Transfer complete</h1>
                 <p class="app-subtitle">Your money is on its way.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="panel">
               <div class="center-result">
@@ -679,7 +678,7 @@
                   Something went wrong. You have not been charged.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="panel">
               <div class="center-result">
@@ -721,7 +720,7 @@
                 <h1>Request money</h1>
                 <p class="app-subtitle">Ask someone to pay you.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="request-grid">
               <section class="panel request-card">
@@ -774,7 +773,7 @@
                   Hold and manage money in several currencies.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="feature-hero">
               <small>ACCOUNTS · EXAMPLE FIGURES</small>
@@ -822,10 +821,10 @@
                   <div><b>Account number</b></div>
                   <strong>00000000</strong>
                 </div>
-                <button class="button" id="copy-account">Copy details</button
-                ><button class="outline" data-go="accounts">
-                  Add a currency
-                </button>
+                <div class="account-actions">
+                  <button class="button" id="copy-account">Copy details</button>
+                  <button class="outline" data-go="accounts">Add a currency</button>
+                </div>
               </section>
             </div>
           </section>
@@ -835,7 +834,7 @@
                 <h1>Savings</h1>
                 <p class="app-subtitle">Set goals and put money aside.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="feature-hero">
               <small>SAVINGS · EXAMPLE FIGURE</small>
@@ -881,7 +880,7 @@
                 <h1>Activity</h1>
                 <p class="app-subtitle">Every transfer in one place.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="stat-row activity-stats">
               <div class="stat">Sent this month<strong>£735.00</strong></div>
@@ -909,6 +908,11 @@
                 <span>DATE</span><span>RECIPIENT</span><span>PAYOUT</span
                 ><span>SENT</span><span>RECEIVED</span><span>STATUS</span>
               </div>
+              <div class="activity-row" data-status="Received">
+                <span>21 Nov</span><b>Chris L.</b><span>Bank transfer</span
+                ><span>&#8212;</span><span>$85.00</span
+                ><span class="status">&#9679; Received</span>
+              </div>
               <div class="activity-row" data-status="Delivered">
                 <span>18 Nov</span><b>Maya D.</b><span>Bank account</span
                 ><span>£500.00</span><span>$625.00</span
@@ -929,6 +933,11 @@
                 ><span>£40.00</span><span>$50.00</span
                 ><span class="status">Failed</span>
               </div>
+              <div class="activity-row" data-status="Received">
+                <span>05 Nov</span><b>Nora K.</b><span>Mobile wallet</span
+                ><span>&#8212;</span><span>$40.00</span
+                ><span class="status">&#9679; Received</span>
+              </div>
               <div class="activity-row" data-status="Delivered">
                 <span>03 Nov</span><b>Amara O.</b><span>Bank account</span
                 ><span>£200.00</span><span>$250.00</span
@@ -944,7 +953,7 @@
                   Spend your balance online and in store.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="feature-grid cards-grid">
               <div>
@@ -1007,7 +1016,7 @@
                   Borrow when you need to and repay on your schedule.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="feature-hero">
               <small>CREDIT · EXAMPLE LIMIT</small>
@@ -1047,7 +1056,7 @@
                 <h1>eSIM</h1>
                 <p class="app-subtitle">Mobile data for when you travel.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="feature-hero">
               <small>ESIM</small>
@@ -1089,7 +1098,7 @@
                   Your details, security and preferences.
                 </p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="feature-grid profile-grid">
               <section class="panel">
@@ -1145,12 +1154,13 @@
                 <h1>Transaction</h1>
                 <p class="app-subtitle">Everything about this transfer.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <div class="transaction-grid">
               <section class="panel transaction-details">
                 <h2>
-                  Transfer to <span class="transaction-recipient">Maya D.</span>
+                  <span class="transaction-direction">Transfer to</span>
+                  <span class="transaction-recipient">Maya D.</span>
                 </h2>
                 <div class="transaction-amount">
                   <span class="transaction-sent">£500.00</span
@@ -1160,7 +1170,7 @@
                   <span>Payout</span><strong>Bank account · TD Bank</strong>
                 </div>
                 <div class="data-row">
-                  <span>They got</span
+                  <span class="transaction-received-label">They got</span
                   ><strong class="transaction-received">$625.00 USD</strong>
                 </div>
                 <div class="data-row">
@@ -1200,7 +1210,7 @@
                 <h1>Receipt</h1>
                 <p class="app-subtitle">Keep this for your records.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="panel receipt-panel">
               <h2>Receipt</h2>
@@ -1209,7 +1219,7 @@
                 ><span class="status">● Delivered</span>
               </div>
               <div class="data-row">
-                <span>To</span
+                <span class="receipt-recipient-label">To</span
                 ><strong class="transaction-recipient">Maya D.</strong>
               </div>
               <div class="data-row">
@@ -1243,7 +1253,7 @@
                 <h1>Activity</h1>
                 <p class="app-subtitle">Every transfer in one place.</p>
               </div>
-              <button class="bell" aria-label="Notifications">♧</button>
+              <button class="bell" type="button" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 6.66663C5 5.34054 5.52678 4.06877 6.46447 3.13109C7.40215 2.19341 8.67392 1.66663 10 1.66663C11.3261 1.66663 12.5979 2.19341 13.5355 3.13109C14.4732 4.06877 15 5.34054 15 6.66663C15 12.5 17.5 14.1666 17.5 14.1666H2.5C2.5 14.1666 5 12.5 5 6.66663Z"/><path d="M8.33301 17.5H11.6663"/></svg></button>
             </header>
             <section class="panel activity-error-panel">
               <div class="activity-filters">
@@ -1270,6 +1280,6 @@
       </div>
     </div>
     <dialog class="action-dialog" id="action-dialog" aria-labelledby="action-title"><div class="action-sheet"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="action-content"></div></div></dialog>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=activity-request-1"></script>
     </body>
 </html>

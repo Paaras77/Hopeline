@@ -399,6 +399,10 @@ function filterActivity() {
     .querySelector(".activity-search")
     .value.trim()
     .toLowerCase();
+  const emptyAction = document.querySelector("#activity-empty [data-go]");
+  const requesting = selected === "Received";
+  emptyAction.dataset.go = requesting ? "request" : "send-amount";
+  emptyAction.textContent = requesting ? "Request money" : "Send money";
   let visibleRows = 0;
   document.querySelectorAll("#page-activity .activity-row").forEach((row) => {
     const status = row.dataset.status;
@@ -429,7 +433,7 @@ document
   );
 document
   .querySelector("#activity-empty [data-go]")
-  .addEventListener("click", () => goTo("send-amount"));
+  .addEventListener("click", (event) => goTo(event.currentTarget.dataset.go));
 document.querySelectorAll("#page-activity .activity-row").forEach((row) => {
   row.dataset.initials = row.children[1]
     .textContent.trim()
@@ -441,25 +445,30 @@ document.querySelectorAll("#page-activity .activity-row").forEach((row) => {
   row.setAttribute("role", "link");
   row.setAttribute(
     "aria-label",
-    `View transfer to ${row.children[1].textContent}`,
+    `${row.dataset.status === "Received" ? "View transfer from" : "View transfer to"} ${row.children[1].textContent}`,
   );
   const openTransaction = () => {
     const values = [...row.children].map((cell) => cell.textContent.trim());
+    const incoming = row.dataset.status === "Received";
     document
       .querySelectorAll(".transaction-recipient")
       .forEach((node) => (node.textContent = values[1]));
+    document.querySelector(".transaction-direction").textContent = incoming ? "\u2014" : "Transfer to";
+    document.querySelector(".transaction-received-label").textContent =
+      incoming ? "\u2014" : "They got";
+    document.querySelector(".receipt-recipient-label").textContent = incoming ? "\u2014" : "To";
     document
       .querySelectorAll(".transaction-sent")
-      .forEach((node) => (node.textContent = values[3]));
+      .forEach((node) => (node.textContent = incoming ? values[4] : values[3]));
     document
       .querySelectorAll(".transaction-received")
-      .forEach((node) => (node.textContent = `${values[4]} USD`));
+      .forEach((node) => (node.textContent = incoming ? "\u2014" : `${values[4]} USD`));
     document.querySelector(
       "#page-transaction .transaction-details .data-row strong",
     ).textContent = `${values[2]} · Example Bank`;
-    document.querySelector(
-      "#page-transaction .transaction-amount .status",
-    ).textContent = values[5].replace("●", "").trim();
+    document
+      .querySelectorAll(".transaction-amount .status")
+      .forEach((node) => (node.textContent = row.dataset.status));
     goTo("transaction");
   };
   row.addEventListener("click", openTransaction);
@@ -484,6 +493,9 @@ function syncTransactionFromTransfer() {
   document
     .querySelectorAll(".transaction-received")
     .forEach((node) => (node.textContent = received));
+  document.querySelector(".transaction-direction").textContent = "Transfer to";
+  document.querySelector(".transaction-received-label").textContent = "They got";
+  document.querySelector(".receipt-recipient-label").textContent = "To";
 }
 document
   .getElementById("report-transfer")

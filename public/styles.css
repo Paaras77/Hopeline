@@ -730,11 +730,24 @@ body {
 .bell {
   height: 44px;
   width: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1.5px solid var(--ink);
   border-radius: 18px;
   background: #fff;
   font-size: 19px;
   cursor: pointer;
+}
+.bell svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .app-grid {
   display: grid;
@@ -2512,6 +2525,7 @@ body,
 .app-page#page-transfer-failure .summary-note,.app-page#page-activity-error .load-error{border-color:#df2825;color:#c92320}
 .app-page#page-activity .activity-row[data-status="Delivered"] .status,.app-page#page-transaction .transaction-amount .status,.app-page#page-receipt .transaction-amount .status{background:#ddf8bf;color:var(--ink)}
 .app-page#page-activity .activity-row[data-status="Processing"] .status{background:#e4dcff;color:var(--ink)}
+.app-page#page-activity .activity-row[data-status="Received"] .status{background:var(--cyan-light);color:var(--ink)}
 .app-page#page-activity .activity-row[data-status="Failed"] .status{background:#fff;border:1px solid #e23b35;color:#c92825}
 .balance{position:relative;overflow:hidden;background:var(--ink);isolation:isolate}
 .balance:before,.balance:after,.feature-hero:after,.virtual-card:before{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
@@ -2867,5 +2881,397 @@ body,
   .app-page .panel,
   .app-page .activity {
     min-width: 0;
+  }
+}
+
+/* Shared component measurements from the web foundation sheets.
+   Typography is intentionally left for the dedicated type pass. */
+.app-side {
+  border-right: 2px solid var(--ink);
+}
+.app-nav {
+  gap: 0;
+}
+.app-nav button {
+  min-height: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+.support-box {
+  width: 100%;
+  max-width: 206px;
+  min-height: 165px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--canvas);
+  padding: 16px;
+}
+.app-top {
+  min-height: 76px;
+}
+.app-search {
+  width: 280px;
+  max-width: 100%;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.bell {
+  width: 48px;
+  height: 44px;
+  flex: 0 0 48px;
+  border: 2px solid var(--ink);
+}
+.button,
+.outline,
+.card-actions button {
+  min-height: 50px;
+  height: 50px;
+  border-width: 2px;
+}
+.panel,
+.feature-hero,
+.promo,
+.stat,
+.activity,
+.virtual-card,
+.tap-panel,
+.empty-state,
+.load-error,
+.summary-note {
+  border-width: 2px;
+}
+.panel {
+  border-radius: 32px;
+  padding: 28px;
+}
+.feature-hero {
+  border-radius: 32px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+.feature-grid,
+.send-columns,
+.transaction-grid,
+.request-grid,
+.cards-grid,
+.profile-grid {
+  gap: 24px;
+}
+.field input,
+.field select,
+.app-field input,
+.app-field select {
+  height: 52px;
+  border: 2px solid var(--ink);
+  background: var(--canvas);
+}
+.row {
+  gap: 16px;
+}
+.amount-box {
+  min-height: 54px;
+  border: 2px solid var(--ink);
+  background: var(--canvas);
+}
+.amount-box input {
+  height: 50px;
+}
+.amount-box span {
+  min-height: 50px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+.choice,
+.doc-choice,
+.upload-tile,
+.qr-placeholder {
+  border-width: 2px;
+  border-radius: 18px;
+}
+.choice.selected,
+.doc-choice[aria-pressed="true"],
+.action-option.selected {
+  background: var(--lime);
+  box-shadow: none;
+}
+.summary {
+  border-radius: 32px;
+}
+.summary-line {
+  padding: 12px 0;
+}
+.summary-note {
+  background: var(--canvas);
+  border: 0;
+  border-radius: 18px;
+}
+.filter {
+  min-height: 34px;
+  padding: 6px 16px;
+  border-width: 2px;
+  border-radius: 999px;
+}
+.activity-head,
+.activity-row {
+  border-color: var(--line);
+}
+.activity-row {
+  min-height: 57px;
+  padding: 14px 0;
+}
+.data-row {
+  min-height: 74px;
+}
+.goal {
+  min-height: 96px;
+}
+.goal .progress-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+}
+.goal .progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.stat {
+  min-height: 120px;
+  border-radius: 32px;
+}
+.promo {
+  border-radius: 32px;
+}
+.virtual-card {
+  border-radius: 32px;
+}
+.tap-panel {
+  min-height: 106px;
+  border-radius: 32px;
+}
+.activity-full,
+.activity-error-panel {
+  border-radius: 32px;
+}
+.empty-state {
+  min-height: 393px;
+  border-radius: 32px;
+}
+.empty-count {
+  border-style: solid;
+}
+.load-error {
+  border-radius: 18px;
+}
+.center-result {
+  min-height: 256px;
+}
+.receipt-panel {
+  border-radius: 32px;
+}
+.action-sheet {
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  padding: 24px;
+}
+.action-field input {
+  height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--canvas);
+}
+.action-option {
+  border-width: 2px;
+}
+.action-buttons {
+  gap: 12px;
+}
+.action-buttons .button,
+.action-buttons .outline {
+  min-height: 50px;
+  height: 50px;
+}
+.account-actions {
+  flex-wrap: wrap;
+}
+.account-actions .button,
+.account-actions .outline {
+  height: 50px;
+  min-height: 50px;
+}
+.app-logo:after {
+  content: none !important;
+}
+@media (min-width: 1100px) {
+  .app-side {
+    width: 248px;
+  }
+  .app-layout {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+}
+@media (min-width: 721px) and (max-width: 1099px) {
+  .app-nav button {
+    height: auto;
+    min-height: 60px;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 720px) {
+  .app-nav button {
+    height: 48px;
+    min-height: 0;
+    border-radius: 24px;
+  }
+}
+
+/* Restore the colored product cards in the login and signup illustrations. */
+.story .phone .avatar {
+  background: var(--lavender);
+  border: 1px solid var(--ink);
+}
+.story .phone .tile:nth-of-type(3) {
+  background: var(--lavender);
+}
+.story .phone .tile:nth-of-type(4) {
+  background: var(--orange);
+}
+.story .phone .tile:nth-of-type(5) {
+  background: var(--cyan);
+}
+.story .phone .tile:nth-of-type(6) {
+  background: var(--coral);
+}
+.story .phone .tile.send {
+  background: var(--lime);
+}
+.story .transfer {
+  background: var(--ink);
+}
+.story .transfer .check {
+  background: var(--lime);
+  color: var(--ink);
+}
+.story .transfer small:first-of-type,
+.story .transfer small:nth-of-type(2) {
+  color: var(--lavender);
+}
+.story .transfer .transfer-pill {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Keep the desktop navigation compact and give its icon and label clear spacing. */
+.app-nav .nav-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app-nav .nav-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.app-nav button.active .nav-icon img,
+.app-nav button:hover .nav-icon img {
+  filter: brightness(0) invert(1);
+}
+@media (min-width: 1100px) {
+  .app-logo {
+    margin-bottom: 36px;
+  }
+  .app-nav {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .app-nav button {
+    height: 40px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .app-nav .nav-icon {
+    width: 20px;
+    flex: 0 0 20px;
+    text-align: center;
+    line-height: 1;
+  }
+  .app-nav .nav-label {
+    line-height: 1;
+  }
+  .support-box {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.account-actions .button,
+.account-actions .outline {
+  width: auto;
+  min-width: 0;
+  height: 48px;
+  flex: 0 1 auto;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .account-actions .button,
+  .account-actions .outline {
+    flex: 1 1 0;
+    padding: 0 12px;
+  }
+}
+
+/* Keep the login and signup brand artwork inside its column at large sizes. */
+@media (min-width: 1100px) {
+  .story .art {
+    left: 0;
+    right: 0;
+    bottom: -57px;
+    height: 390px;
+  }
+  .story .phone {
+    right: 7%;
+    width: 270px;
+    height: 440px;
+    transform: none;
+  }
+  .story .transfer {
+    left: 9%;
+    bottom: 125px;
+    transform: none;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1099px) {
+  .story .art {
+    right: 5%;
+    bottom: -197px;
+    width: 290px;
+    height: 280px;
+  }
+  .story .phone {
+    right: 0;
+    width: 230px;
+    height: 440px;
+    transform: scale(.82);
+    transform-origin: bottom right;
   }
 }
