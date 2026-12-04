@@ -202,7 +202,7 @@ document.querySelectorAll("[data-balance-currency]").forEach((button) => {
 });
 document.querySelector('[data-balance-currency="GBP"]').click();
 const homeCardTargets = ["accounts", "credit", "savings", "esim", "cards"];
-document.querySelectorAll(".stat-row .stat").forEach((card, index) => {
+document.querySelectorAll("#page-dashboard > .stat-row .stat").forEach((card, index) => {
   const target = homeCardTargets[index];
   card.setAttribute("role", "link");
   card.setAttribute("tabindex", "0");
@@ -213,6 +213,16 @@ document.querySelectorAll(".stat-row .stat").forEach((card, index) => {
       event.preventDefault();
       goTo(target);
     }
+  });
+  card.addEventListener("mouseenter", () => {
+    document.querySelectorAll(".app-nav button").forEach((button) => {
+      button.classList.toggle("preview-active", button.dataset.page === target);
+    });
+  });
+  card.addEventListener("mouseleave", () => {
+    document.querySelectorAll(".app-nav button").forEach((button) => {
+      button.classList.remove("preview-active");
+    });
   });
 });
 function amount() {
