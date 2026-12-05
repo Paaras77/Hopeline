@@ -2,6 +2,12 @@
 
 **Project by Paaras Sharma**
 
+## Visit the hosted website
+
+[![Click the Hopline frog to visit the hosted website](public/icons/hopline-frog.svg)](https://hopeline-fff13.web.app)
+
+### [Open the Hopline website →](https://hopeline-fff13.web.app)
+
 Hopline is a student concept for a responsive money-transfer dashboard it for Lemfi. It brings common money tasks—sending and requesting money, viewing currency accounts, savings, credit, eSIM plans, cards, and transfer activity—into one interface. The project explores how a clear, consistent interface can make cross-border money tools easier to understand and navigate.
 
 > Hopline is a learning prototype, not a financial service. It does not send, hold, or process money. Figures, rates, recipients, transfers, and product actions shown in the interface are examples. Firebase Authentication is used for the email/password sign-up and login flow; profile and identity-document fields are not saved to Firebase.
