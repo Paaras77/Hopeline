@@ -4,7 +4,7 @@
 
 ## Visit the hosted website
 
-[![Click the Hopline frog to visit the hosted website](public/icons/hopline-frog.svg)](https://hopeline-fff13.web.app)
+<a href="https://hopeline-fff13.web.app"><img src="public/icons/hopline-frog.svg" alt="Click the Hopline frog to visit the hosted website" width="96"></a>
 
 ### [Open the Hopline website →](https://hopeline-fff13.web.app)
 
