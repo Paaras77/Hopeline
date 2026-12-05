@@ -19,17 +19,22 @@ Hopline is a student concept for a responsive money-transfer dashboard it for Le
 
 The following are representative prompts used during development, lightly shortened for readability. The attached screenshots and design boards were visual references; their contents were treated as design guidance rather than separate user instructions.
 
+## Development with Codex
+
+The table below lists the prompts I gave Codex during development and what each one helped create or change.
+
 | Development stage | Prompt | What Codex helped create or change |
-| Page structure and onboarding | “Set up the UI for the page using Imaging I provide; it’s going to be a single-page website. This is the user flow for the UI Images help me with onboarding first.” | Built the single-page onboarding and authentication screens from the supplied flow references. |
-| File organization | “Can you separate the script styles from the HTML file?” | Kept page markup, styles, and application behavior in separate HTML, CSS, and JavaScript files. |
-| Authentication | “Use the login.js to help me set up the authentication of my login and signup, and make sure the image part of login does not send the image to Firebase. Just the login details.” | Connected the email/password login and signup flow to Firebase Authentication; identity-upload UI is not sent to Firebase. |
-| Dashboard and product screens | “Make these connecting pages for the for the nav bar ,” followed by requests to complete the remaining screens and flows. | Added the dashboard and product views, navigation, transfer steps, activity, transaction details, receipts, and result states. |
-| Responsive layouts and design foundation | “Set up the tablet view for the website according to these pages Images,” then “make changes all over the website so that it matches the foundation Image rules for the cards so they look exactly the same.” | Adjusted desktop/tablet layouts, color tokens, component styling, and later applied the supplied typography and font files. |
-| Branding and navigation | “Use these SVG files for the navbar for the icons,” then “use this as icon and lgo on the website and favicon.” | Wired supplied navigation icons, added the Hopline frog SVG mark, and used it for the site icon and favicon. |
-| Interaction and visual fixes | “On the activity page … the button should be request money and connected to the request page,” plus requests about Home cards, status chips, currency switching, and alignment. | Connected navigation and card interactions, corrected Home card destinations and hover indication, and aligned the status and component styling with the references. |
-| Invite popup | “Create invite link and code as a popup for invite friend.” | Added a share/copy invite dialog with a demo code and link. It is not backed by a referral rewards service. |
-| eSIM QR code | “Generate a QR there which links to Play Store LemFi app.” | Added a QR image linking to the LemFi Google Play listing, then adjusted the QR layout after reviewing the screenshot. |
-| Default authentication screen | “When I open the website I want default login page, not signup showing up when the website is loaded | Changed the initial page state to show Login while leaving the Create an account option available. |
+|---|---|---|
+| **Page structure and onboarding** | "Set up the UI for the page using Imaging I provide; it's going to be a single-page website. This is the user flow for the UI Images help me with onboarding first." | Built the single-page onboarding and authentication screens from the supplied flow references. |
+| **File organization** | "Can you separate the script styles from the HTML file?" | Separated the page markup, styles and app behaviour into their own HTML, CSS and JavaScript files. |
+| **Authentication** | "Use the login.js to help me set up the authentication of my login and signup, and make sure the image part of login does not send the image to Firebase. Just the login details." | Connected the email/password login and signup flow to Firebase Authentication. The identity-upload UI is not sent to Firebase. |
+| **Dashboard and product screens** | "Make these connecting pages for the for the nav bar," followed by requests to complete the remaining screens and flows. | Added the dashboard and product views, navigation, transfer steps, activity, transaction details, receipts and result states. |
+| **Responsive layouts and design foundation** | "Set up the tablet view for the website according to these pages Images," then "make changes all over the website so that it matches the foundation Image rules for the cards so they look exactly the same." | Adjusted the desktop and tablet layouts, colour tokens and component styling, then applied the supplied typography and font files. |
+| **Branding and navigation** | "Use these SVG files for the navbar for the icons," then "use this as icon and lgo on the website and favicon." | Wired in the supplied navigation icons and added the Hopline frog SVG mark, which also serves as the site icon and favicon. |
+| **Interaction and visual fixes** | "On the activity page … the button should be request money and connected to the request page," plus requests about Home cards, status chips, currency switching and alignment. | Connected navigation and card interactions, corrected Home card destinations and hover indication, and aligned the status and component styling with the references. |
+| **Invite popup** | "Create invite link and code as a popup for invite friend." | Added a share/copy invite dialog with a demo code and link. No referral rewards service backs it. |
+| **eSIM QR code** | "Generate a QR there which links to Play Store LemFi app." | Added a QR image linking to the LemFi Google Play listing, then adjusted the QR layout after reviewing the screenshot. |
+| **Default authentication screen** | "When I open the website I want default login page, not signup showing up when the website is loaded." | Made Login the first screen when the site loads. The Create an account option is still available. |
 
 ## Problems encountered and resolutions
 
